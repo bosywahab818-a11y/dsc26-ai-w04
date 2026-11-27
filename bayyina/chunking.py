@@ -26,11 +26,11 @@ def chunk_text(doc_id: str, text: str, max_chars: int = 500, overlap: int = 50) 
             if paragraph:
                 cut = max(paragraph)
             else:
-                sentence = [i+1 for i in range(lo, max_chars) if window[i] in _SENTENCE_ENDS]
+                sentence = [i+1 for i in range(max(lo - 1, 0), max_chars) if window[i] in _SENTENCE_ENDS]
                 if sentence:
                     cut = max(sentence)
                 else:
-                    spaces = [i+1 for i in range(lo, max_chars) if window[i].isspace()]
+                    spaces = [i+1 for i in range(max(lo - 1, 0), max_chars) if window[i].isspace()]
                     cut = max(spaces) if spaces else max_chars
             end = start + cut
         chunk_end = end
