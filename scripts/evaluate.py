@@ -1,14 +1,16 @@
 """Compute the W4 public-query recall@3 table from the supplied synthetic corpus."""
 from __future__ import annotations
 import json
+import sys
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 import numpy as np
 from bayyina.bm25 import BM25Index
 from bayyina.chunking import chunk_text
 from bayyina.embedder import HashingEmbedder
 from bayyina.hybrid import HybridRetriever
 
-ROOT = Path(__file__).resolve().parents[1]
 documents = {p.stem: p.read_text(encoding="utf-8") for p in sorted((ROOT / "data/contracts").glob("*.txt"))}
 chunks = [chunk for doc_id, document in documents.items()
           for chunk in chunk_text(doc_id, document, max_chars=500, overlap=50)]
