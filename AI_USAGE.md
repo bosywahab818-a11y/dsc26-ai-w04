@@ -10,11 +10,12 @@ external search or ranking library was added.
 
 ## Where AI-written chunking or BM25 code can break a specification rule
 
-A chunker can violate coverage if it trims trailing whitespace and then uses the trimmed end as the
-next starting offset, or it can exceed the overlap limit when a hard mid-word cut is handled
-incorrectly. The implementation keeps the original cut offset for progression and only overlaps a
-hard mid-word cut. I added randomized checks for exact source slices, chunk length, ordered IDs,
-coverage, overlap, and mid-word start rules.
+The first AI-written chunker draft excluded a valid sentence/space cut point exactly at the lower
+bound of the second-half window: it started scanning marker positions at `max_chars // 2`, but
+the specification defines the cut point as one character after the marker. I found this by comparing
+the loop indices with the formal definition of `c`, then changed the scan to include marker index
+`max(0, max_chars // 2 - 1)`. I also added randomized checks for exact source slices, chunk length,
+ordered IDs, coverage, overlap, and mid-word start rules.
 
 ## Recall@3 and why hybrid did or did not win
 
